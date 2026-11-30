@@ -13,7 +13,7 @@ public class NotificationService {
 
     public void mailSend(ValidationEntity validation){
         SimpleMailMessage message = new SimpleMailMessage();
-        message.setFrom("no-reply@nsiago-assur");
+        message.setFrom("no-reply@nsiago-assur.devbrahima.com");
         message.setTo(validation.getUtilisateur().getEmail());
         message.setSubject("Mail de validation");
         String texte = String.format("M/Mlle/Mme %s, Votre code de validation est le : %s",validation.getUtilisateur().getUsername(),validation.getCode());

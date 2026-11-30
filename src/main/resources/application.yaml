@@ -25,13 +25,18 @@ spring:
 #EN PROD
   mail:
     host: nitrate.o2switch.net
-    port: 26
+    port: 465
     username: no-reply@nsiago-assur.devbrahima.com
-    password: xxxxxxxxxxxxxxx
+    password: [E$wSJlN9ONYLU4S
     properties:
       mail:
         smtp:
           auth: true
+          ssl:
+            enable: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
 
 server:
   port: 8080
