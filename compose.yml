@@ -1,14 +1,32 @@
 services:
+  db:
+    image: mysql:8.0
+    container_name: nsiago_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - nsiago_db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
   app:
     image: ghcr.io/brahima-fofana/nsiago-assur-backend:latest
+    container_name: nsiago_app
     restart: always
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     env_file:
       - .env
-    networks:
-      - shared-network
+    depends_on:
+      db:
+        condition: service_healthy
 
-networks:
-  shared-network:
-    external: true
+volumes:
+  nsiago_db_data:

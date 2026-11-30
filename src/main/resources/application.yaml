@@ -3,9 +3,9 @@ spring:
     name: nsiago
 
   datasource:
-    url: jdbc:mysql://db:3306/nsiago_assur_db
-    username: User
-    password: Password
+    url: ${DB_URL:jdbc:mysql://db:3306/nsiago_assur_db}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
@@ -17,17 +17,11 @@ spring:
         dialect: org.hibernate.dialect.MySQLDialect
         format-sql: true
 
-#EN DEV
-#  mail:
-#    host: localhost
-#    port: 9025
-
-#EN PROD
   mail:
     host: nitrate.o2switch.net
     port: 465
     username: no-reply@nsiago-assur.devbrahima.com
-    password: [E$wSJlN9ONYLU4S
+    password: ${MAIL_PASSWORD}
     properties:
       mail:
         smtp:
